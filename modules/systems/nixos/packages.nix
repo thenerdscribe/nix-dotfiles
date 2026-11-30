@@ -120,5 +120,6 @@ in
     #yt-dlp
     yubioath-flutter
     zellij
+    czkawka
   ];
 }
