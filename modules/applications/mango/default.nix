@@ -38,7 +38,7 @@
         "0.25,0.33,0.5,0.66,0.75,1"
       ];
       monitor_rule = [
-        "name:^DP-1$,vrr:1,hdr:1,x:0,y:0,width:2560,height:1440,refresh:239.99"
+        "name:^DP-1$,vrr:0,hdr:0,x:0,y:0,width:2560,height:1440,refresh:240"
         "name:^DP-2$,vrr:1,x:2560,y:-505,rr:1,width:2560,height:1440,refresh:144"
         "name:^HDMI-A-1$,vrr:1,width:3840,height:2160,refresh:120.00"
       ];
@@ -53,7 +53,8 @@
         "tags:2,monitor:^DP-2$,app_id:slack"
         "tags:2,monitor:^DP-2$,app_id:tether-gtk"
         "tags:2,monitor:^DP-2$,app_id:signal"
-        "tags:3,monitor:^DP-1,app_id:steam"
+        "tags:3,monitor:^DP-1$,app_id:steam"
+        "app_id:^steam_app_.+$,vrr_only_fullscreen:1"
         "app_id:ghostty,title:RMPC,is_floating:1,is_overlay:1,width:0.75,height:0.75"
         "app_id:ghostty,title:TTUI,is_floating:1,is_overlay:1,width:0.75,height:0.75"
       ];
