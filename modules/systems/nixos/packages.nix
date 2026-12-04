@@ -5,6 +5,18 @@
 }:
 let
   kenku = pkgs.callPackage ./kenku-fm.nix { inherit pkgs; };
+  discordFixed = pkgs.discord-canary.override {
+    unwrappedDiscord = pkgs.discord-canary.unwrappedDiscord.overrideAttrs (old: {
+      nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
+      postInstall = (old.postInstall or "") + ''
+        for app in $out/opt/*/; do
+          jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+            "$app/resources/build_info.json" > build_info.json
+          install -m444 build_info.json "$app/resources/build_info.json"
+        done
+      '';
+    });
+  };
 in
 {
   home.packages = with pkgs; [
@@ -20,12 +32,12 @@ in
     claude-desktop
     cliphist
     cmus
+    discordFixed
     curl
     dconf
     #delta
     #devenv
     #dig
-    discord
     #distrobox
     #fastfetch
     ffmpeg_8-full
