@@ -9,4 +9,5 @@ pkgs.writeShellScriptBin "create-dev-environment" ''
   done;
   ${pkgs.docker}/bin/docker start some-redis;
   ${pkgs.docker}/bin/docker start awesome;
+  ${pkgs.docker}/bin/docker start mailpit;
 ''
