@@ -53,8 +53,9 @@
         "tags:2,monitor:^DP-2$,app_id:slack"
         "tags:2,monitor:^DP-2$,app_id:tether-gtk"
         "tags:2,monitor:^DP-2$,app_id:signal"
-        "tags:3,monitor:^DP-1$,app_id:steam"
-        "app_id:^steam_app_.+$,vrr_only_fullscreen:1"
+        "tags:3,monitor:^DP-1$,app_id:steam,title:Friends List,scroller_proportion:0.25"
+        "tags:3,monitor:^DP-1$,app_id:steam,title:Steam,scroller_proportion:0.75"
+        "app_id:^steam_app_.+$,vrr_only_fullscreen:1,tags:2,monitor:^DP-1$"
         "app_id:ghostty,title:RMPC,is_floating:1,is_overlay:1,width:0.75,height:0.75"
         "app_id:ghostty,title:TTUI,is_floating:1,is_overlay:1,width:0.75,height:0.75"
       ];
