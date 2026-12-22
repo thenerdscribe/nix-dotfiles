@@ -41,6 +41,7 @@ in
           inputs.zen-browser.homeModules.twilight
           inputs.mangowm.hmModules.mango
           inputs.dfiles.homeModules.dux-files
+          inputs.immurok-nix.homeModules.default
           ../shared/shared_packages.nix
           ./packages.nix
           ../../applications/mango
@@ -48,8 +49,12 @@ in
           ../../applications/shell
           ../../applications/zen
           ../../features/dux
-        ];
 
+        ];
+        programs.immurok = {
+          enable = true;
+          sshAgent.hosts = [ "github.com" ]; # default is "*"
+        };
         services.mpd = {
           enable = true;
           musicDirectory = "~/Music";

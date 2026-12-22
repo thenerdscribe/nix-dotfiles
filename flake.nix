@@ -6,6 +6,13 @@
     nixpkgs_darwin_2026.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     zennotes.url = "github:ZenNotes/zennotes";
     claude-desktop.url = "github:aaddrick/claude-desktop-debian";
+    immurok-nix = {
+      url = "github:jbSdev/immurok-nix";
+      # url = "github:jbSdev/immurok-nix/v0.1.0";              # pin a release
+      # url = "git+https://codeberg.org/jbSdev/immurok-nix";   # Codeberg mirror
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager"; # only the tests use it
+    };
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";

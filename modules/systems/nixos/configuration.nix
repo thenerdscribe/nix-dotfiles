@@ -15,7 +15,13 @@
     inputs.tether.nixosModules.default
     inputs.mangowm.nixosModules.mango
     ../../features/control-lights.nix
+    inputs.immurok-nix.nixosModules.default
   ];
+
+  services.immurok = {
+    enable = true; # daemon, sudo + polkit, SSH agent
+    screenUnlock.enable = true; # only if you want touch-to-unlock
+  };
 
   nixpkgs.overlays = [
     inputs.claude-desktop.overlays.default
