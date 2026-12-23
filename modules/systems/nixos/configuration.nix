@@ -21,6 +21,7 @@
   services.immurok = {
     enable = true; # daemon, sudo + polkit, SSH agent
     screenUnlock.enable = true; # only if you want touch-to-unlock
+    sshAgent.enable = false;
   };
 
   nixpkgs.overlays = [
